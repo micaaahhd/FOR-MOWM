@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surprise Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to bottom, #ffe6f7, #e6f7ff);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            color: #333;
+        }
+        #click-me {
+            font-size: 24px;
+            padding: 10px 20px;
+            background-color: #ff69b4;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+        #envelope {
+            width: 200px;
+            height: 150px;
+            background-color: #ffb6c1;
+            border: 2px solid #ff69b4;
+            border-radius: 10px;
+            position: relative;
+            cursor: pointer;
+            display: none;
+        }
+        #envelope::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-bottom: 10px solid #ffb6c1;
+        }
+        #envelope::after {
+            content: '';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-bottom: 10px solid #ff69b4;
+        }
+        #message {
+            display: none;
+            text-align: center;
+            max-width: 600px;
+        }
+        #message-text {
+            font-family: 'Courier New', monospace;
+            font-size: 18px;
+            line-height: 1.5;
+            margin-bottom: 20px;
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .gifs {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        .gifs img {
+            width: 150px;
+            height: 150px;
+        }
+        iframe {
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <button id="click-me">CLICK ME</button>
+    <div id="envelope"></div>
+    <div id="message">
+        <div id="message-text">
+            GOOD MORNING MOWM! ☀️<br>
+            I'm sorry ulit, natulugan na naman kita ☹️<br>
+            Sana maging maganda ang araw mo.<br>
+            I miss you and I love you!<br>
+            Don't forget yung kape mo hehe ☕
+        </div>
+        <div class="gifs">
+            <img src="https://media.giphy.com/media/3o7TKz9bX9v9Kz9z9/giphy.gif" alt="Floating Heart">
+            <img src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif" alt="Cat Typing">
+        </div>
+        <iframe src="https://open.spotify.com/embed/track/15Xljpp1dkkhlyX1MQhECP" width="300" height="380" frameborder="0" allowtransparency="true" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    </div>
+    <script>
+        document.getElementById('click-me').addEventListener('click', function() {
+            this.style.display = 'none';
+            document.getElementById('envelope').style.display = 'block';
+        });
+        document.getElementById('envelope').addEventListener('click', function() {
+            this.style.display = 'none';
+            document.getElementById('message').style.display = 'block';
+        });
+    </script>
+</body>
+</html>
